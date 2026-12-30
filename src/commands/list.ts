@@ -166,7 +166,7 @@ export async function listCommand(args: string[]): Promise<void> {
 
   for (const s of skills) {
     const ownerStr = s.owner ? DIM(`@${s.owner}`) : ''
-    const agentStr = s.agents.length
+    const agentStr = s.agents?.length
       ? s.agents.map((a) => getAgentDisplayName(a)).join(', ')
       : DIM('(filesystem only)')
 
